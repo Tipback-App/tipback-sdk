@@ -1,6 +1,6 @@
 {
   "name": "@tipback/sdk",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "TypeScript SDK for TipBack, the Binance Tip Launchpad on BNB Chain: Launches, Tip Pots and Cashback Locks, X Money payouts, the Buyback & Burn, and token creation through Four.meme.",
   "type": "module",
   "license": "MIT",
@@ -63,7 +63,8 @@
     "typecheck": "tsc --noEmit",
     "sync:openapi": "node scripts/sync-openapi.mjs",
     "sync:abis": "node scripts/sync-abis.mjs",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:public",
+    "check:public": "node scripts/check-public.mjs"
   },
   "devDependencies": {
     "openapi-typescript": "7.13.0",

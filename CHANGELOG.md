@@ -1,11 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [0.2.2] - 2026-12-16
 
 ### Changed
 
 - Regenerated from API 3.11.2 and the production contracts (`tips-launchpad-contracts@e706297`): the examples in
   the types' doc comments use the production addresses. The ABIs are unchanged.
+- A pre-publish check refuses a package that holds a personal email address or a local path.
 
 ## [0.2.1] - 2026-12-16
 
