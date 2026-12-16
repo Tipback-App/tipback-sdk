@@ -947,12 +947,12 @@ export type components = {
             status: "ok" | "missing_role" | "unknown" | "disabled";
             /**
              * @description The keeper wallet (`KEEPER_PRIVATE_KEY`): X Money payouts and the jobs anyone may do; null without a key.
-             * @example 0xA0d03812649506c6C2B256f2d4865685eB55cb84
+             * @example 0xFf491b9869eE385c3Dc945eAe202f4336b87d7bC
              */
             keeper: string | null;
             /**
              * @description The wallet that signs X Money payouts: the keeper wallet itself; null without a key.
-             * @example 0xA0d03812649506c6C2B256f2d4865685eB55cb84
+             * @example 0xFf491b9869eE385c3Dc945eAe202f4336b87d7bC
              */
             payoutWallet: string | null;
             /**
@@ -975,17 +975,17 @@ export type components = {
             status: "ok" | "mismatch" | "unknown" | "disabled";
             /**
              * @description The address of `BUYBACK_PRIVATE_KEY`; null without it.
-             * @example 0xc82E720b6877f1fBC7E1ea0A5362E589702d008a
+             * @example 0x5c70bc05b4beF3fC4b3Aa49F51dEa4be3C438c20
              */
             wallet: string | null;
             /**
              * @description `Launchpad.buybackWallet()`, lower-cased; null when unread.
-             * @example 0xc82e720b6877f1fbc7e1ea0a5362e589702d008a
+             * @example 0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20
              */
             expected: string | null;
             /**
              * @description `XMoneyLaunchpad.buybackWallet()`, lower-cased; null when unread.
-             * @example 0xc82e720b6877f1fbc7e1ea0a5362e589702d008a
+             * @example 0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20
              */
             expectedXMoney: string | null;
         };
@@ -1302,12 +1302,12 @@ export type components = {
         XMoneyTermsDto: {
             /**
              * @description The X Money Launchpad, lower-cased: `registerLaunch`, `validateLaunch`, `launches(token)`.
-             * @example 0x0897926fbd19944bed0ab530f114790b67504b40
+             * @example 0x6fcbad40da421fa198950dc2b328395225dfdc6b
              */
             launchpad: string;
             /**
              * @description `XMoneyLaunchpad.feeTemplate()`, lower-cased: the Unverified Royalty template a Creator pastes for an X Money Launch.
-             * @example 0x9fcfa2abe50f029b35dade1c987186149e40ec0c
+             * @example 0xfb67d43c318c5baf80fd41724837bc20ac70c588
              */
             feeTemplate: string;
             /**
@@ -1317,7 +1317,7 @@ export type components = {
             maxHandleLength: number;
             /**
              * @description `XMoneyLaunchpad.buybackWallet()`, lower-cased: where the X Money Vault sends its 25% and its sweeps, and where unpaid X Money payouts go back to. Its own owner sets it; normally the same wallet as `buybackWallet`.
-             * @example 0xc82e720b6877f1fbc7e1ea0a5362e589702d008a
+             * @example 0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20
              */
             buybackWallet: string;
         };
@@ -1386,13 +1386,13 @@ export type components = {
             swapPool: string;
             /**
              * @description `Launchpad.buybackWallet()`, lower-cased: the wallet that receives 25% of every Distribute and every Sweep, and buys back and burns the Official Token off-chain. The owner may replace it.
-             * @example 0xc82e720b6877f1fbc7e1ea0a5362e589702d008a
+             * @example 0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20
              */
             buybackWallet: string;
             /**
              * @deprecated
              * @description Deprecated: the same address as `buybackWallet` (it named the BuyBack contract, which is gone).
-             * @example 0xc82e720b6877f1fbc7e1ea0a5362e589702d008a
+             * @example 0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20
              */
             buyBack: string;
             /** @description Tax split of the Fee Splitter template; null when it could not be read. */
@@ -2914,7 +2914,7 @@ export type components = {
         BuybackDto: {
             /**
              * @description The Buyback Wallet (`Launchpad.buybackWallet()`), lower-cased.
-             * @example 0xc82e720b6877f1fbc7e1ea0a5362e589702d008a
+             * @example 0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20
              */
             address: string;
             /** @description Read from the chain on every request; null when it could not be read. */
@@ -2943,7 +2943,7 @@ export type components = {
             burned: string;
             /**
              * @description The Buyback Wallet, lower-cased.
-             * @example 0xc82e720b6877f1fbc7e1ea0a5362e589702d008a
+             * @example 0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20
              */
             caller: string;
             /** @example 0x9b1f0c3e5a7d2b4c6e8f0a1b3c5d7e9f1a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d */
@@ -3037,12 +3037,12 @@ export type components = {
             wrappedNative: string;
             /**
              * @description `BinanceLaunchpad.feeTemplate()`, lower-cased: the Binance Vault’s template.
-             * @example 0xb17fc9c742ad7308b8873191602a54fd36eb0698
+             * @example 0xbfa082c2630916ac1d6e81ac8dc4a32e6dcc5eba
              */
             feeTemplate: string;
             /**
              * @description `XMoneyLaunchpad.feeTemplate()`, lower-cased: the X Money Vault’s template.
-             * @example 0x9fcfa2abe50f029b35dade1c987186149e40ec0c
+             * @example 0xfb67d43c318c5baf80fd41724837bc20ac70c588
              */
             xMoneyFeeTemplate: string;
             /**

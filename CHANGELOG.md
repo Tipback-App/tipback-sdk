@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Regenerated from API 3.11.2 and the production contracts (`tips-launchpad-contracts@e706297`): the examples in
+  the types' doc comments use the production addresses. The ABIs are unchanged.
+
 ## [0.2.1] - 2026-12-16
 
 ### Changed

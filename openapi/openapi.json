@@ -2909,7 +2909,7 @@
   "info": {
     "title": "Tip Reward API",
     "description": "Binance Tip Launchpad on BSC: tokens attached to a Binance Square KOL, whose tax funds Cashback for zkTLS-proven Tips.",
-    "version": "3.10.1",
+    "version": "3.11.2",
     "contact": {}
   },
   "tags": [
@@ -3273,13 +3273,13 @@
             "type": "string",
             "nullable": true,
             "description": "The keeper wallet (`KEEPER_PRIVATE_KEY`): X Money payouts and the jobs anyone may do; null without a key.",
-            "example": "0xA0d03812649506c6C2B256f2d4865685eB55cb84"
+            "example": "0xFf491b9869eE385c3Dc945eAe202f4336b87d7bC"
           },
           "payoutWallet": {
             "type": "string",
             "nullable": true,
             "description": "The wallet that signs X Money payouts: the keeper wallet itself; null without a key.",
-            "example": "0xA0d03812649506c6C2B256f2d4865685eB55cb84"
+            "example": "0xFf491b9869eE385c3Dc945eAe202f4336b87d7bC"
           },
           "buyBackKeeper": {
             "type": "boolean",
@@ -3320,19 +3320,19 @@
             "type": "string",
             "nullable": true,
             "description": "The address of `BUYBACK_PRIVATE_KEY`; null without it.",
-            "example": "0xc82E720b6877f1fBC7E1ea0A5362E589702d008a"
+            "example": "0x5c70bc05b4beF3fC4b3Aa49F51dEa4be3C438c20"
           },
           "expected": {
             "type": "string",
             "nullable": true,
             "description": "`Launchpad.buybackWallet()`, lower-cased; null when unread.",
-            "example": "0xc82e720b6877f1fbc7e1ea0a5362e589702d008a"
+            "example": "0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20"
           },
           "expectedXMoney": {
             "type": "string",
             "nullable": true,
             "description": "`XMoneyLaunchpad.buybackWallet()`, lower-cased; null when unread.",
-            "example": "0xc82e720b6877f1fbc7e1ea0a5362e589702d008a"
+            "example": "0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20"
           }
         },
         "required": [
@@ -3941,12 +3941,12 @@
           "launchpad": {
             "type": "string",
             "description": "The X Money Launchpad, lower-cased: `registerLaunch`, `validateLaunch`, `launches(token)`.",
-            "example": "0x0897926fbd19944bed0ab530f114790b67504b40"
+            "example": "0x6fcbad40da421fa198950dc2b328395225dfdc6b"
           },
           "feeTemplate": {
             "type": "string",
             "description": "`XMoneyLaunchpad.feeTemplate()`, lower-cased: the Unverified Royalty template a Creator pastes for an X Money Launch.",
-            "example": "0x9fcfa2abe50f029b35dade1c987186149e40ec0c"
+            "example": "0xfb67d43c318c5baf80fd41724837bc20ac70c588"
           },
           "maxHandleLength": {
             "type": "number",
@@ -3956,7 +3956,7 @@
           "buybackWallet": {
             "type": "string",
             "description": "`XMoneyLaunchpad.buybackWallet()`, lower-cased: where the X Money Vault sends its 25% and its sweeps, and where unpaid X Money payouts go back to. Its own owner sets it; normally the same wallet as `buybackWallet`.",
-            "example": "0xc82e720b6877f1fbc7e1ea0a5362e589702d008a"
+            "example": "0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20"
           }
         },
         "required": [
@@ -4039,13 +4039,13 @@
           "buybackWallet": {
             "type": "string",
             "description": "`Launchpad.buybackWallet()`, lower-cased: the wallet that receives 25% of every Distribute and every Sweep, and buys back and burns the Official Token off-chain. The owner may replace it.",
-            "example": "0xc82e720b6877f1fbc7e1ea0a5362e589702d008a"
+            "example": "0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20"
           },
           "buyBack": {
             "type": "string",
             "description": "Deprecated: the same address as `buybackWallet` (it named the BuyBack contract, which is gone).",
             "deprecated": true,
-            "example": "0xc82e720b6877f1fbc7e1ea0a5362e589702d008a"
+            "example": "0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20"
           },
           "taxSplitBps": {
             "nullable": true,
@@ -6617,7 +6617,7 @@
           "address": {
             "type": "string",
             "description": "The Buyback Wallet (`Launchpad.buybackWallet()`), lower-cased.",
-            "example": "0xc82e720b6877f1fbc7e1ea0a5362e589702d008a"
+            "example": "0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20"
           },
           "live": {
             "nullable": true,
@@ -6680,7 +6680,7 @@
           "caller": {
             "type": "string",
             "description": "The Buyback Wallet, lower-cased.",
-            "example": "0xc82e720b6877f1fbc7e1ea0a5362e589702d008a"
+            "example": "0x5c70bc05b4bef3fc4b3aa49f51dea4be3c438c20"
           },
           "txHash": {
             "type": "string",
@@ -6830,12 +6830,12 @@
           "feeTemplate": {
             "type": "string",
             "description": "`BinanceLaunchpad.feeTemplate()`, lower-cased: the Binance Vault’s template.",
-            "example": "0xb17fc9c742ad7308b8873191602a54fd36eb0698"
+            "example": "0xbfa082c2630916ac1d6e81ac8dc4a32e6dcc5eba"
           },
           "xMoneyFeeTemplate": {
             "type": "string",
             "description": "`XMoneyLaunchpad.feeTemplate()`, lower-cased: the X Money Vault’s template.",
-            "example": "0x9fcfa2abe50f029b35dade1c987186149e40ec0c"
+            "example": "0xfb67d43c318c5baf80fd41724837bc20ac70c588"
           },
           "maxHandleLength": {
             "type": "number",
