@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] - 2026-12-16
+
+### Changed
+
+- Package metadata only: published under the project's own maintainer contact. No code change from 0.2.0.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

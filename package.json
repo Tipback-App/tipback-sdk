@@ -1,6 +1,6 @@
 {
   "name": "@tipback/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "TypeScript SDK for TipBack, the Binance Tip Launchpad on BNB Chain: Launches, Tip Pots and Cashback Locks, X Money payouts, the Buyback & Burn, and token creation through Four.meme.",
   "type": "module",
   "license": "MIT",
