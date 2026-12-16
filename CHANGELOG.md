@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0] - Unreleased
+
+### Added
+
+- `TipbackApiError.retryAfterSeconds`: on a `429`, how long the API asks to wait (its `Retry-After` header).
+- `openFourCoreAbi` includes the `TokenCreated` event, to read a new token's address from its creation receipt.
+- Full documentation: getting started, concepts, guides (reading data, creating a token, Cashback, X Money, Buyback &
+  Burn), errors and rate limits, and a reference of every method. `SECURITY.md`.
+
+### Changed
+
+- The API now answers public reads from any site, so every read works from a browser anywhere.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

@@ -5,8 +5,8 @@ import { TipbackApiError, TipbackClient, cashbackAbi, feeSplitterAbi, launchpadA
 const TOKEN = '0x8389967753cd41ecf934a546e137eed26879ffff';
 
 /** A fetch that answers `status` with `body`, and records what it was asked. */
-const fakeFetch = (body: unknown, status = 200) =>
-  vi.fn(async (_url: URL | RequestInfo, _init?: RequestInit) => new Response(body === undefined ? '' : JSON.stringify(body), { status, statusText: status === 200 ? 'OK' : 'Error' }));
+const fakeFetch = (body: unknown, status = 200, headers: Record<string, string> = {}) =>
+  vi.fn(async (_url: URL | RequestInfo, _init?: RequestInit) => new Response(body === undefined ? '' : JSON.stringify(body), { status, statusText: status === 200 ? 'OK' : 'Error', headers }));
 
 const lastCall = (fetch: ReturnType<typeof fakeFetch>) => {
   const [url, init] = fetch.mock.calls.at(-1)!;
@@ -88,9 +88,11 @@ describe('TipbackClient', () => {
     const invalid = new TipbackClient({ fetch: fakeFetch({ statusCode: 400, message: ['pageSize must not be greater than 100', 'page must be a positive number'] }, 400) });
     await expect(invalid.launches.list({ pageSize: 500 })).rejects.toMatchObject({ status: 400, code: null, message: 'pageSize must not be greater than 100; page must be a positive number' });
 
-    const limited = new TipbackClient({ fetch: fakeFetch({ message: 'Too many requests' }, 429) });
+    const limited = new TipbackClient({ fetch: fakeFetch({ message: 'Too many requests' }, 429, { 'Retry-After': '42' }) });
     const rateLimited = (await limited.stats().catch((caught: unknown) => caught)) as TipbackApiError;
-    expect([rateLimited.isRateLimited, rateLimited.isRetryable]).toEqual([true, true]);
+    expect([rateLimited.isRateLimited, rateLimited.isRetryable, rateLimited.retryAfterSeconds]).toEqual([true, true, 42]);
+    // No Retry-After: nothing to wait for but the caller's own backoff.
+    expect(((await invalid.stats().catch((caught: unknown) => caught)) as TipbackApiError).retryAfterSeconds).toBeNull();
 
     const offline = new TipbackClient({
       fetch: vi.fn(async () => {
@@ -116,5 +118,6 @@ describe('TipbackClient', () => {
     expect(names(cashbackAbi)).toEqual(expect.arrayContaining(['lock', 'settle', 'expire']));
     expect(names(xMoneyFeeAbi)).toContain('donate');
     expect(names(openFourCoreAbi)).toEqual(['createToken', 'buyByBudget', 'buy', 'sell']);
+    expect(openFourCoreAbi.some((item) => item.type === 'event' && item.name === 'TokenCreated')).toBe(true);
   });
 });

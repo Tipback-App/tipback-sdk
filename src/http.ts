@@ -102,7 +102,15 @@ export class Http {
     if (!response.ok) {
       const envelope = (parsed && typeof parsed === 'object' ? parsed : {}) as { message?: unknown; code?: unknown };
       const message = Array.isArray(envelope.message) ? envelope.message.join('; ') : typeof envelope.message === 'string' ? envelope.message : response.statusText;
-      throw new TipbackApiError(response.status, message || `HTTP ${response.status}`, typeof envelope.code === 'string' ? envelope.code : null, where, parsed);
+      const retryAfter = Number(response.headers.get('retry-after'));
+      throw new TipbackApiError(
+        response.status,
+        message || `HTTP ${response.status}`,
+        typeof envelope.code === 'string' ? envelope.code : null,
+        where,
+        parsed,
+        Number.isFinite(retryAfter) && retryAfter >= 0 && response.headers.has('retry-after') ? retryAfter : null,
+      );
     }
     return parsed as T;
   }

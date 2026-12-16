@@ -15,11 +15,13 @@ export class TipbackApiError extends Error {
     readonly path: string,
     /** The response body as received, for logging; null when there was none. */
     readonly body: unknown = null,
+    /** On a `429`, the seconds the API asks to wait (its `Retry-After` header); null when it gave none. */
+    readonly retryAfterSeconds: number | null = null,
   ) {
     super(message);
   }
 
-  /** A `429`: too many requests from this caller; wait before retrying. */
+  /** A `429`: too many requests from this caller; wait `retryAfterSeconds` (when given) before retrying. */
   get isRateLimited(): boolean {
     return this.status === 429;
   }
