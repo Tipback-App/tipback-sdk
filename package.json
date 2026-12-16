@@ -1,0 +1,84 @@
+{
+  "name": "@tipback/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for TipBack, the Binance Tip Launchpad on BNB Chain: Launches, Tip Pots and Cashback Locks, X Money payouts, the Buyback & Burn, and token creation through Four.meme.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tipback-App/tipback-sdk.git"
+  },
+  "homepage": "https://github.com/Tipback-App/tipback-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/Tipback-App/tipback-sdk/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "abis": [
+        "./dist/cjs/abis/index.d.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./abis": {
+      "import": {
+        "types": "./dist/esm/abis/index.d.ts",
+        "default": "./dist/esm/abis/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/abis/index.d.ts",
+        "default": "./dist/cjs/abis/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node -e \"require('fs').writeFileSync('dist/cjs/package.json', JSON.stringify({ type: 'commonjs' }) + '\\\\n')\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "sync:openapi": "node scripts/sync-openapi.mjs",
+    "sync:abis": "node scripts/sync-abis.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "openapi-typescript": "7.13.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "tipback",
+    "binance",
+    "four.meme",
+    "bnb-chain",
+    "launchpad",
+    "cashback",
+    "sdk"
+  ]
+}
