@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Regenerates src/generated/api.ts from the TipBack API's OpenAPI document.
 //
-//   npm run sync:openapi                      # the backend checkout next to this one
-//   npm run sync:openapi -- <file-or-https-url>
+//   npm run sync:openapi -- <openapi.json file or https URL>
+//   TIPBACK_OPENAPI=<file-or-url> npm run sync:openapi
 //
 // Operator routes (`/api/operator/*`) are internal: they and the schemas only they use are left out, so the
 // published SDK says nothing about them. The filtered document is kept in openapi/ for review.
@@ -13,7 +13,11 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = process.argv[2] ?? resolve(root, '../tips-reward-backend/openapi/openapi.json');
+const source = process.argv[2] ?? process.env.TIPBACK_OPENAPI;
+if (!source) {
+  console.error('Usage: npm run sync:openapi -- <openapi.json file or https URL>  (or set TIPBACK_OPENAPI)');
+  process.exit(1);
+}
 
 const load = async () => {
   if (/^https:\/\//.test(source)) {

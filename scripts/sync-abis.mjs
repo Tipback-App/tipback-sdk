@@ -1,16 +1,21 @@
 #!/usr/bin/env node
-// Copies the protocol ABIs from the TipBack backend checkout next to this one (generated there from the contracts
-// repository) into src/abis/. Never edit those files by hand: run this again after a contracts release.
+// Copies the protocol ABIs from a TipBack backend checkout (generated there from the contracts repository) into
+// src/abis/. Never edit those files by hand: run this again after a contracts release.
 //
-//   npm run sync:abis                 # ../tips-reward-backend
 //   npm run sync:abis -- <backend-dir>
+//   TIPBACK_BACKEND_DIR=<backend-dir> npm run sync:abis
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const backend = resolve(process.argv[2] ?? resolve(root, '../tips-reward-backend'));
+const dir = process.argv[2] ?? process.env.TIPBACK_BACKEND_DIR;
+if (!dir) {
+  console.error('Usage: npm run sync:abis -- <backend-dir>  (or set TIPBACK_BACKEND_DIR)');
+  process.exit(1);
+}
+const backend = resolve(dir);
 
 const ABIS = [
   ['launchpad.abi.ts', 'launchpadAbi', 'BinanceLaunchpad: registers Binance Launches, sweeps Orphan Splitters, holds the protocol config.'],
